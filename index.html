@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hhriisee aaaAAAaaand ssshhinee</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #05070d;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        overflow: hidden;
+        transition: background 2s ease;
+    }
+
+    .sky-bright {
+        background: linear-gradient(#87ceeb, #ffeaa7);
+    }
+
+    .sun {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff176, #fbc02d);
+        position: relative;
+        opacity: 0;
+        transform: translateY(200px);
+        transition: 2s ease;
+        box-shadow: 0 0 40px #ffd54f;
+    }
+
+    .sun.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .eye {
+        width: 18px;
+        height: 18px;
+        background: black;
+        border-radius: 50%;
+        position: absolute;
+        top: 45px;
+        transition: 0.4s;
+    }
+
+    .eye.left { left: 40px; }
+    .eye.right { right: 40px; }
+
+    .wink {
+        height: 4px !important;
+        top: 52px !important;
+    }
+
+    .big-eye {
+        width: 24px;
+        height: 24px;
+    }
+
+    .brow {
+        width: 35px;
+        height: 4px;
+        background: black;
+        position: absolute;
+        top: 30px;
+        transition: 0.4s;
+    }
+
+    .brow.left { left: 32px; transform: rotate(0deg); }
+    .brow.right { right: 32px; transform: rotate(0deg); }
+
+    .mouth {
+        width: 55px;
+        height: 30px;
+        border-bottom: 5px solid black;
+        border-radius: 0 0 60px 60px;
+        position: absolute;
+        bottom: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: 0.4s;
+    }
+
+    /* TRUE upside down mouth */
+    .frown {
+        border-bottom: none;
+        border-top: 5px solid black;
+        border-radius: 60px 60px 0 0;
+        transform: translateX(-50%) translateY(8px);
+    }
+
+    .textbox {
+        margin-top: 60px;
+        text-align: center;
+        opacity: 0;
+        transition: 1.5s;
+    }
+
+    .textbox.show {
+        opacity: 1;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .yes { background: #4caf50; color: white; }
+    .no { background: #f44336; color: white; position: relative; }
+
+    .message {
+        font-size: 28px;
+        margin-top: 40px;
+        opacity: 0;
+        transition: 2s;
+    }
+
+    .message.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="sun" id="sun">
+    <div class="brow left" id="browL"></div>
+    <div class="brow right" id="browR"></div>
+    <div class="eye left" id="eyeL"></div>
+    <div class="eye right" id="eyeR"></div>
+    <div class="mouth" id="mouth"></div>
+</div>
+
+<div class="textbox" id="textbox">
+    <h1 id="header">Good morning, Sammy!</h1>
+    <p id="question">Are you awake?</p>
+    <button class="yes" onclick="pressYes()">Yes</button>
+    <button class="no" id="noBtn" onclick="pressNo()">No</button>
+</div>
+
+<div class="message" id="finalMsg">Because I can't awake to see you ; )</div>
+
+<script>
+    const sun = document.getElementById('sun');
+    const body = document.body;
+    const textbox = document.getElementById('textbox');
+    const eyeL = document.getElementById('eyeL');
+    const eyeR = document.getElementById('eyeR');
+    const browL = document.getElementById('browL');
+    const browR = document.getElementById('browR');
+    const mouth = document.getElementById('mouth');
+    const noBtn = document.getElementById('noBtn');
+    const header = document.getElementById('header');
+    const question = document.getElementById('question');
+    const finalMsg = document.getElementById('finalMsg');
+
+    let noClicks = 0;
+
+    window.onload = () => {
+        setTimeout(() => body.classList.add('sky-bright'), 800);
+        setTimeout(() => sun.classList.add('show'), 1200);
+        setTimeout(() => wink(), 2600);
+        setTimeout(() => textbox.classList.add('show'), 3200);
+    };
+
+    function wink() {
+        eyeR.classList.add('wink');
+        setTimeout(() => eyeR.classList.remove('wink'), 400);
+    }
+
+    function pressNo() {
+        noClicks++;
+
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 100 - 50;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+        if (noClicks === 1) {
+            browL.style.transform = "rotate(20deg)";
+            browR.style.transform = "rotate(-20deg)";
+        } else if (noClicks === 2) {
+            browL.style.transform = "rotate(35deg)";
+            browR.style.transform = "rotate(-35deg)";
+        } else if (noClicks >= 3) {
+            browL.style.transform = "rotate(50deg)";
+            browR.style.transform = "rotate(-50deg)";
+            mouth.classList.add('frown');
+            question.innerText = "Nah. U better press yes - _ -";
+        }
+    }
+
+    function pressYes() {
+        // Reset angry face first
+        browL.style.transform = "rotate(0deg)";
+        browR.style.transform = "rotate(0deg)";
+        mouth.classList.remove('frown');
+
+        // Remove UI
+        textbox.style.display = 'none';
+        header.style.display = 'none';
+        question.style.display = 'none';
+
+        // Big eyes + glow
+        eyeL.classList.add('big-eye');
+        eyeR.classList.add('big-eye');
+        sun.style.boxShadow = "0 0 80px #fff176";
+
+        setTimeout(() => finalMsg.classList.add('show'), 1200);
+        setTimeout(() => wink(), 1800);
+    }
+</script>
+
+</body>
+</html>
